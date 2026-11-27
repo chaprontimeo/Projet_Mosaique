@@ -1,53 +1,57 @@
-#include <stdlib.h>
+#include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include "uvsqgraphics_2.h"
 
-//DESCRIPTION
-//lire_fichier : lit le fichier PPM (P3) "nom" et renvoie un struct image
-//               (largeur, hauteur, max, pixels).
-//ecrire_fichier : prend un struct image et un nom de fichier, et écrit
-//                 l'image au format PPM (P3).
 
 struct image {
-    int L;
-    int H;
-    int max;
-    int *pixels;
+
 };
 
-struct image lire_fichier(char *nom) {
-    struct image I;
-    char c;
-    FILE *F;
-    F = fopen(nom, "r");
-    if (F == NULL) { perror(nom); exit(1); }
-    c = fgetc(F);
-    if (c != 'P') exit(2);
-    c = fgetc(F);
-    if (c != '3') exit(3);
-    fscanf(F, "%d", &I.L);
-    fscanf(F, "%d", &I.H);
-    fscanf(F, "%d", &I.max);
-    I.pixels = malloc(3 * I.L * I.H * sizeof(int));
-    if (I.pixels == NULL) exit(4);
-    for (int i = 0; i < 3 * I.L * I.H; i++)
-        fscanf(F, "%d", &I.pixels[i]);
-    fclose(F);
-    return I;
-}
+// lire_fichier : ouvre un fichier PPM (format P3), vérifie l'en-tête
+// et récupère la largeur (L) et la hauteur (H) de l'image.
+// Codes de sortie (exit) :
+//   1 = impossible d'ouvrir le fichier
+//   2 = ce n'est pas un fichier PPM ('P' manquant)
+//   3 = ce n'est pas du format P3 ('3' manquant)
 
-void ecrire_fichier(struct image I, char *nom) {
-    FILE *F;
-    F = fopen(nom, "w");
-    if (F == NULL) { perror(nom); exit(1); }
-    fprintf(F, "P3\n%d %d\n%d\n", I.L, I.H, I.max);
-    for (int i = 0; i < 3 * I.L * I.H; i++)
-        fprintf(F, "%d\n", I.pixels[i]);
+void lire_fichier (char *nom_fichier,int *L, int *H){
+    FILE *F; 
+    int c,l;
+    F= fopen(nom_fichier,"r");
+    if (F==NULL) exit(1);
+    c = fgetc(F); if (c!='P') exit(2);
+    l = fgetc(F); if (l!='3') exit(3);
+    fscanf(F, "%d %d", L, H);
     fclose(F);
 }
 
-int main(int argc, char *argv[]) {
-    struct image I;
-    I = lire_fichier("BASES/bateau.ppm");
-    ecrire_fichier(I, "bateau2.ppm");
-    exit(0);
+
+
+void tracer_pixels(char *nom_fichier, int L, int H) {
+    FILE *F = fopen(nom_fichier, "r");
+    int max_val, x, y, r, g, b;
+    POINT p;
+    if (F == NULL) return;
+    fseek(F, 2, SEEK_SET);
+    fscanf(F, "%d %d %d", &L, &H, &max_val);
+    for (y = 0; y < H; y++)
+        for (x = 0; x < L; x++) {
+            if (fscanf(F, "%d %d %d", &r, &g, &b) != 3) { fclose(F); return; }
+            p.x = x; p.y = H - 1 - y;
+            draw_pixel(p, couleur_RGB(r, g, b));
+        }
+    fclose(F);
 }
+
+int main (int argc, char *argv[]){
+    char *S;
+    int L =0; int H =0;
+    lire_fichier(argv[1], &L, &H);
+    init_graphics(L,H);
+    tracer_pixels(argv[1], L, H);
+    affiche_all();
+    wait_clic();
+    return 0;
+}
+
