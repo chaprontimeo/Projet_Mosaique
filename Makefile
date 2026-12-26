@@ -2,8 +2,8 @@ run: initialisation
 	./initialisation
 
 
-initialisation: initialisation.c image.c image.h
-	gcc -Wall -Wextra -o initialisation initialisation.c image.c -lm
+initialisation: initialisation.c image.c image.h dossier.c dossier.h
+	gcc -Wall -Wextra -o initialisation initialisation.c image.c dossier.c -lm
 
 
 clean:
