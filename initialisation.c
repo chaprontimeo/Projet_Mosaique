@@ -4,7 +4,7 @@
 
 int main() {
     struct image I;
-    I = lire_fichier("bateau.ppm");
+    I = lire_fichier("IMAGES/BASE/bateau.ppm");                 //Mettre le chemin relatif correspondant
     ecrire_fichier(I,"bateau2.ppm");
     liberer_image(I);
     return 0;
