@@ -2,13 +2,6 @@
 #include <stdlib.h>
 #include "image.h"
 
-//DESCRIPTION EXIT
-// 1 N'a pas reussi a ouvrir le fichier
-// 2 Le fichier ne commence pas par 'P'
-// 3 Le type du fichier n'est pas '3'
-// 4 Le max n'est pas 255
-// 5 Le malloc ne s'est pas fait
-
 // Lis l'entête d'un fichier PPM et renvoie ces valeurs dans un struct image
 // Prend en argument un fichier F PPM DEJA OUVERT en mode lecture  
 // Vérifie qu'il est au format P3 et que le maximum vaut 255
