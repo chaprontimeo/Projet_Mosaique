@@ -2,8 +2,8 @@ run: initialisation
 	./initialisation
 
 
-initialisation: initialisation.c image.c image.h dossier.c dossier.h recadrage.c recadrage.h
-	gcc -Wall -Wextra -o initialisation initialisation.c image.c dossier.c recadrage.c -lm
+initialisation: initialisation.c image.c image.h dossier.c dossier.h recadrage.c recadrage.h redimensionner.c redimensionner.h
+	gcc -Wall -Wextra -o initialisation initialisation.c image.c dossier.c recadrage.c redimensionner.c -lm
 
 
 clean:
