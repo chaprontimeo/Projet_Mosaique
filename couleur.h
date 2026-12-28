@@ -1,0 +1,6 @@
+#ifndef COULEUR_H
+#define COULEUR_H
+
+struct pixel calculer_moyenne_couleur(struct image I);
+
+#endif

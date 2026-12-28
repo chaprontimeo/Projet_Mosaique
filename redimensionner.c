@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "image.h"
 #include "dossier.h"
+#include "redimensionner.h"
 
 struct image change_dimension(struct image I, int L, int H){
     struct image K;
@@ -50,7 +51,7 @@ struct image reduire_par_2(struct image I){
     return K;
 }
 
-void sauve_toutes_les_tailles(struct image I, char *nom){
+struct image sauve_toutes_les_tailles(struct image I, char *nom){
     struct image C;
     C = change_dimension(I, LARGEUR_DE_DEPART, HAUTEUR_DE_DEPART);
     sauve_image(C, nom);
@@ -61,5 +62,5 @@ void sauve_toutes_les_tailles(struct image I, char *nom){
         C = R;
         sauve_image(C, nom);
     }
-    liberer_image(C);
+    return C;
 }
