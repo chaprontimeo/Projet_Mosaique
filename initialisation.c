@@ -11,18 +11,12 @@
 // 4 Le max n'est pas 255
 // 5 Le malloc ne s'est pas fait
 // 6 Impossible de créer le dossier
+// 7 La conversion avec magick a échoué
+// 8 ls a échoué pour lister IMAGES/BASE
 
 
 int main() {
-    FILE *liste;
     creer_tous_les_dossiers();
-    liste = fopen("IMAGES/pixels-images.liste", "w");
-    if (liste == NULL){
-        perror("IMAGES/pixels-images.liste");
-        exit(1);
-    }
-    traiter_image_base("bateau", liste);
-    fclose(liste);
+    traiter_tout_base();
     return 0;
 }
-
